@@ -2,6 +2,8 @@ import app from './app';
 import { connectDB } from './config/db';
 import { env } from './config/env';
 
+export default app;
+
 async function start() {
   try {
     await connectDB();
@@ -14,4 +16,6 @@ async function start() {
   }
 }
 
-start();
+if (!process.env.VERCEL) {
+  start();
+}

@@ -7,9 +7,23 @@ const isLocal =
 export const pool = new Pool({
   connectionString: env.DATABASE_URL,
   ssl: isLocal ? false : { rejectUnauthorized: false },
+  max: process.env.VERCEL ? 1 : 10,
 });
 
+let initPromise: Promise<void> | null = null;
+
 export async function connectDB() {
+  if (!initPromise) {
+    initPromise = createTables().catch((err) => {
+      initPromise = null;
+      throw err;
+    });
+  }
+
+  await initPromise;
+}
+
+async function createTables() {
   await pool.query(`
     CREATE TABLE IF NOT EXISTS users (
       id SERIAL PRIMARY KEY,

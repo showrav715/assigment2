@@ -4,7 +4,7 @@ Event and ticket booking backend. Users can sign up as an attendee or organizer,
 
 ## Links
 
-- **Live API:** Add your live URL here after deploy (Render / Railway / Vercel)
+- **Live API:** https://eventhive-79t1w250z-showrav715s-projects.vercel.app
 - **Interview video:** Add your Google Drive or unlisted YouTube link here
 
 ## Tech stack
@@ -114,9 +114,28 @@ npm start
 2. Create a PostgreSQL database on NeonDB / Supabase / Aiven.
 3. Deploy the backend on Render / Railway / Vercel.
 4. Set the same env variables on the host.
-5. On Render:
-   - **Build command:** `npm install && npm run build`
-   - **Start command:** `npm start`
+
+### Vercel
+
+Add these **Environment Variables** in the Vercel project (Production + Preview):
+
+- `DATABASE_URL`
+- `JWT_SECRET`
+- `JWT_EXPIRES_IN` (`7d`)
+- `NODE_ENV` (`production`)
+
+The live URL **must be public**. In the Vercel dashboard:
+
+1. Open the project → **Settings** → **Deployment Protection**
+2. Turn **Vercel Authentication** off
+3. Save, then open the production URL in an incognito window
+
+If the preview URL asks you to log in to Vercel, protection is still on and assignment tests will fail.
+
+### Render
+
+- **Build command:** `npm install && npm run build`
+- **Start command:** `npm start`
 
 ## Auth notes
 
