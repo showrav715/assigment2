@@ -1,14 +1,14 @@
 import { NextFunction, Request, Response } from 'express';
 import AppError from '../utils/appError';
 
-export const notFound = (_req: Request, _res: Response, next: NextFunction) => {
+export const notFound = (req: Request, res: Response, next: NextFunction) => {
   next(new AppError('Route not found', 404));
 };
 
 // 4 parameters so express treats this as error middleware
 export const globalErrorHandler = (
   err: unknown,
-  _req: Request,
+  req: Request,
   res: Response,
   next: NextFunction
 ) => {

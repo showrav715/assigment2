@@ -72,8 +72,8 @@ Each module follows `route` -> `controller` -> `service`. File names use `module
 ### 1. Clone and install
 
 ```bash
-git clone https://github.com/yourusername/eventhive-api.git
-cd eventhive-api
+git clone git@github.com:showrav715/assigment2.git
+cd assigment2
 npm install
 ```
 
@@ -99,7 +99,7 @@ Tables are created automatically when the server starts. You can also run `schem
 npm run dev
 ```
 
-Server runs on `http://localhost:5000`.
+Server runs on `http://localhost:3000`.
 
 ### 4. Production build
 
@@ -109,11 +109,6 @@ npm start
 ```
 
 ## Deploy
-
-1. Push this repo to GitHub.
-2. Create a PostgreSQL database on NeonDB / Supabase / Aiven.
-3. Deploy the backend on Render / Railway / Vercel.
-4. Set the same env variables on the host.
 
 ### Vercel
 
@@ -147,7 +142,7 @@ If the preview URL asks you to log in to Vercel, protection is still on and assi
 
 ## API endpoints
 
-Base URL (local): `http://localhost:5000`
+Base URL (local): `http://localhost:3000`
 
 All JSON keys use `snake_case`.
 
@@ -407,25 +402,3 @@ Success `200` message: `Booking cancelled successfully`
 
 ---
 
-## HTTP status codes
-
-| Code | When |
-| :--- | :--- |
-| 200 | GET / PATCH / DELETE success |
-| 201 | Resource created |
-| 400 | Validation, sold out, event already passed, cannot delete because of confirmed bookings |
-| 401 | Missing or invalid token, wrong login |
-| 403 | Wrong role or not the owner |
-| 404 | Event / booking not found |
-| 409 | Duplicate email or booking already cancelled |
-| 500 | Unexpected server error |
-
-## Interview questions (answer any 2)
-
-1. JWT authentication flow
-2. Role-based authorization
-3. SQL injection and parameterized queries
-4. Database connection pooling (`pg.Pool`)
-5. Centralized error handling
-
-Record 2 answers (2–4 minutes each), landscape video, face visible. Upload to Google Drive (anyone with the link) or YouTube unlisted, then paste the link at the top of this README.

@@ -9,7 +9,7 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-app.get('/', (_req, res) => {
+app.get('/', (req, res) => {
   res.status(200).json({
     success: true,
     message: 'EventHive API is running',
@@ -19,7 +19,7 @@ app.get('/', (_req, res) => {
   });
 });
 
-app.use(async (req, _res, next) => {
+app.use(async (req, res, next) => {
   if (req.path === '/') {
     next();
     return;

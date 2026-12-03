@@ -2,7 +2,7 @@ import { NextFunction, Request, Response } from 'express';
 import AppError from '../utils/appError';
 import { verifyToken } from '../utils/jwt';
 
-export const auth = (req: Request, _res: Response, next: NextFunction) => {
+export const auth = (req: Request, res: Response, next: NextFunction) => {
   try {
     const header = req.headers.authorization;
 
@@ -44,7 +44,7 @@ export const auth = (req: Request, _res: Response, next: NextFunction) => {
 };
 
 export const authorize = (...roles: Array<'attendee' | 'organizer'>) => {
-  return (req: Request, _res: Response, next: NextFunction) => {
+  return (req: Request, res: Response, next: NextFunction) => {
     if (!req.user) {
       next(new AppError('Authentication token is missing or invalid', 401));
       return;

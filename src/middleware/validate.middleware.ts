@@ -6,7 +6,7 @@ export const validateRequest = (
   schema: ZodSchema,
   source: 'body' | 'query' | 'params' = 'body'
 ) => {
-  return (req: Request, _res: Response, next: NextFunction) => {
+  return (req: Request, res: Response, next: NextFunction) => {
     const result = schema.safeParse(req[source]);
 
     if (!result.success) {
