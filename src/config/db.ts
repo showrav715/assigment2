@@ -1,4 +1,5 @@
 import { Pool } from 'pg';
+import AppError from '../utils/appError';
 import { env } from './env';
 
 const isLocal =
@@ -13,6 +14,10 @@ export const pool = new Pool({
 let initPromise: Promise<void> | null = null;
 
 export async function connectDB() {
+  if (!env.DATABASE_URL) {
+    throw new AppError('DATABASE_URL is not set', 500);
+  }
+
   if (!initPromise) {
     initPromise = createTables().catch((err) => {
       initPromise = null;

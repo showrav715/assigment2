@@ -9,21 +9,28 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-app.use(async (_req, _res, next) => {
+app.get('/', (_req, res) => {
+  res.status(200).json({
+    success: true,
+    message: 'EventHive API is running',
+    data: {
+      docs: '/api/v1/events',
+    },
+  });
+});
+
+app.use(async (req, _res, next) => {
+  if (req.path === '/') {
+    next();
+    return;
+  }
+
   try {
     await connectDB();
     next();
   } catch (err) {
     next(err);
   }
-});
-
-app.get('/', (_req, res) => {
-  res.status(200).json({
-    success: true,
-    message: 'EventHive API is running',
-    data: null,
-  });
 });
 
 app.use('/api/v1', router);
